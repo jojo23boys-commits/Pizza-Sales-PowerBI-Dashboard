@@ -1,0 +1,35 @@
+SELECT
+
+    f.ORDER_ID,
+
+    f.ORDER_DATE,
+
+    p.PIZZA_NAME,
+
+    p.PIZZA_CATEGORY,
+
+    p.PIZZA_SIZE,
+
+    f.QUANTITY,
+
+    f.TOTAL_PRICE,
+
+    d.DAY,
+
+    d.WEEKDAY,
+
+    d.MONTH,
+
+    d.MONTH_NAME,
+
+    d.QUARTER,
+
+    d.YEAR
+
+FROM FACT_SALES f
+
+JOIN DIM_PIZZA p
+ON f.PIZZA_ID = p.PIZZA_ID
+
+JOIN DIM_DATE d
+ON f.ORDER_DATE = d.ORDER_DATE;

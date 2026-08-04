@@ -1,0 +1,14 @@
+Total Revenue =
+SUM(FACT_SALES[TOTAL_PRICE])
+
+Total Orders =
+DISTINCTCOUNT(FACT_SALES[ORDER_ID])
+
+Total Pizza Sold =
+SUM(FACT_SALES[QUANTITY])
+
+Average Order Value =
+DIVIDE([Total Revenue],[Total Orders])
+
+Average Pizza Per Order =
+DIVIDE([Total Pizza Sold],[Total Orders])

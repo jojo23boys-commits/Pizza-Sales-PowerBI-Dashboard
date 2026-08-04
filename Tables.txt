@@ -1,0 +1,46 @@
+-- ==========================================
+-- CREATE DIM_PIZZA
+-- ==========================================
+
+CREATE TABLE DIM_PIZZA
+(
+    PIZZA_ID          NUMBER PRIMARY KEY,
+    PIZZA_NAME_ID     VARCHAR2(50),
+    PIZZA_NAME        VARCHAR2(100),
+    PIZZA_CATEGORY    VARCHAR2(30),
+    PIZZA_SIZE        VARCHAR2(10),
+    PIZZA_INGREDIENTS VARCHAR2(500)
+);
+
+---------------------------------------------------
+
+CREATE TABLE DIM_DATE
+(
+    ORDER_DATE DATE PRIMARY KEY,
+    DAY NUMBER,
+    WEEKDAY VARCHAR2(20),
+    WEEK_NO NUMBER,
+    MONTH NUMBER,
+    MONTH_NAME VARCHAR2(20),
+    QUARTER NUMBER,
+    YEAR NUMBER
+);
+
+---------------------------------------------------
+
+CREATE TABLE FACT_SALES
+(
+    ORDER_ID NUMBER,
+    PIZZA_ID NUMBER,
+    ORDER_DATE DATE,
+    QUANTITY NUMBER,
+    TOTAL_PRICE NUMBER(10,2),
+
+    CONSTRAINT FK_PIZZA
+        FOREIGN KEY(PIZZA_ID)
+        REFERENCES DIM_PIZZA(PIZZA_ID),
+
+    CONSTRAINT FK_DATE
+        FOREIGN KEY(ORDER_DATE)
+        REFERENCES DIM_DATE(ORDER_DATE)
+);

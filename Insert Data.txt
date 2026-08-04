@@ -1,0 +1,35 @@
+/*
+======================================================
+DATA LOADING
+======================================================
+
+The data for this project was imported into Oracle SQL
+Developer using the Import Data Wizard.
+
+Imported Files
+
+1. DIM_DATE.xlsx
+2. DIM_PIZZA.xlsx
+3. FACT_SALES.xlsx
+
+Steps
+
+Right Click Table
+↓
+
+Import Data
+
+↓
+
+Select Excel File
+
+↓
+
+Map Columns
+
+↓
+
+Load Data
+
+======================================================
+*/
